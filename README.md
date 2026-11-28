@@ -20,6 +20,8 @@ My practical exercises and projects for the University of Helsinki DevOps with K
 | [1.3](https://github.com/nekerobert/devops-with-kubernetes-projects/tree/1.3/log-output) | Log Output | Manage the Kubernetes Deployment declaratively using YAML. |
 | [1.4](https://github.com/nekerobert/devops-with-kubernetes-projects/tree/1.3/log-output) | Todo App | Manage the Kubernetes Deployment declaratively using YAML. |
 | [1.5](https://github.com/nekerobert/devops-with-kubernetes-projects/tree/1.5/todo-app) | Todo App | Return an HTML page for GET requests and verify cluster access using kubectl port-forward. |
+| [1.6](https://github.com/nekerobert/devops-with-kubernetes-projects/tree/1.6/todo-app) | Todo App | Expose the application outside Kubernetes using a NodePort Service. |
+
 
 ## Repository structure
 

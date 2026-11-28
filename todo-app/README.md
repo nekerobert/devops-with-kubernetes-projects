@@ -243,6 +243,68 @@ The application is deployed using:
 manifests/deployment.yaml
 ```
 
+##
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+##
+
+
+## Exercise 1.6 — The project, step 4
+
+The Todo App is exposed outside the Kubernetes cluster using a NodePort Service.
+
+### Kubernetes Service
+
+The Service configuration is located at:
+
+`manifests/service.yaml`
+
+The Service uses the following configuration:
+
+| Configuration | Value |
+|---|---|
+| Name | todo-app-svc |
+| Type | NodePort |
+| Selector | app: todo-app |
+| Service port | 80 |
+| Target port | 8080 |
+| NodePort | 30080 |
+
+### Applying the Service
+
+```bash
+kubectl apply -f manifests/service.yaml
+```
+
+### Verifying the Service
+
+```bash
+kubectl get services
+kubectl describe service todo-app-svc
+kubectl get endpoints todo-app-svc
+```
+
+### Accessing the application
+
+The k3d cluster maps host port 8082 to NodePort 30080.
+
+The application can therefore be accessed through:
+
+`http://localhost:8082`
+
+Verify the HTTP response:
+
+```bash
+curl -i http://localhost:8082/
+```
+
+The application successfully returns HTTP 200 OK and the Todo App HTML page.
+
+### Traffic flow
+
+`localhost:8082 → NodePort 30080 → Service port 80 → Pod port 8080`
+
+
+
 
 ## Exercise information
 
@@ -250,5 +312,6 @@ manifests/deployment.yaml
 - **Exercise:** 1.2 — The project, step 1
 - **Exercise:** 1.4 — The project, step 2
 - **Exercise:** 1.4 — The project, step 3
+- **Exercise:** 1.6 — The project, step 4
 - **Application:** Todo App
 - **Docker image:** `nekerobert/todo-app:1.2`
